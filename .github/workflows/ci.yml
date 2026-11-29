@@ -41,4 +41,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Migrations + testes de perfis, deduplicação, busca e auditoria
-        run: bash tests/db/run.sh tests/db/10_behavior.sql
+        run: bash tests/db/run.sh tests/db/10_behavior.sql tests/db/30_vendor_requests.sql

@@ -24,6 +24,7 @@ Escolha **uma** das opções:
 | 3 | `20261015000003_search.sql` | Busca global e filtros |
 | 4 | `20261015000004_import.sql` | Importação de planilhas |
 | 5 | `20261015000005_storage.sql` | Bucket privado de fotos |
+| 6 | `20261129231427_vendor_requests.sql` | Cadastro de produtos Vendedor + Aprovação de produtos |
 
 **B) Pela linha de comando:**
 ```bash

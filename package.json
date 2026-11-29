@@ -10,7 +10,7 @@
     "typecheck": "tsc --noEmit",
     "test": "tsx --test src/lib/import/*.test.ts",
     "db:push": "supabase db push",
-    "db:test": "bash tests/db/run.sh tests/db/10_behavior.sql"
+    "db:test": "bash tests/db/run.sh tests/db/10_behavior.sql tests/db/30_vendor_requests.sql"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

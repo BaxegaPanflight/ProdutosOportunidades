@@ -1,7 +1,7 @@
 "use client";
 
 import clsx from "clsx";
-import { Boxes, FileUp, ListTree, PlusCircle, UserCircle, Users, Building2 } from "lucide-react";
+import { Boxes, Building2, ClipboardCheck, ClipboardList, FileUp, ListTree, PlusCircle, UserCircle, Users } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -9,14 +9,18 @@ export interface NavProps {
   canImport: boolean;
   canManageUsers: boolean;
   canManageLists: boolean;
+  /** Diretoria/Supervisão: aprovam os produtos cadastrados pelos vendedores */
+  canApprove: boolean;
 }
 
 /** collapsed: menu recolhido no computador (só ícones, nome no balão ao passar o mouse) */
-export function Nav({ canImport, canManageUsers, canManageLists, collapsed = false }: NavProps & { collapsed?: boolean }) {
+export function Nav({ canImport, canManageUsers, canManageLists, canApprove, collapsed = false }: NavProps & { collapsed?: boolean }) {
   const path = usePathname();
   const items = [
     { href: "/produtos", label: "Produtos", icon: Boxes, match: (p: string) => p.startsWith("/produtos") && p !== "/produtos/novo" },
     { href: "/produtos/novo", label: "Novo produto", icon: PlusCircle, match: (p: string) => p === "/produtos/novo" },
+    { href: "/vendedor", label: "Cadastro de produtos Vendedor", icon: ClipboardList },
+    ...(canApprove ? [{ href: "/aprovacao-produtos", label: "Aprovação de produtos", icon: ClipboardCheck }] : []),
     { href: "/clientes", label: "Clientes", icon: Building2 },
     ...(canImport ? [{ href: "/importar", label: "Importar planilha", icon: FileUp }] : []),
     { href: "/cadastros", label: canManageLists ? "Cadastros" : "Fabricantes", icon: ListTree },
