@@ -3,6 +3,11 @@
 As versões são criadas automaticamente a cada alteração na branch `main`
 (veja a aba **Releases** no GitHub). Este arquivo resume os marcos principais.
 
+## Pesquisa na internet pelo OEM
+- Ao enviar um cadastro de produtos do vendedor, o sistema pesquisa o OEM na web (Claude) e grava até 10 páginas com URL e dados encontrados (descrição, marca, aplicação, equivalentes, preço, foto)
+- Aprovação de produtos mostra "O que encontramos na internet" e permite pesquisar novamente
+- Requer a variável ANTHROPIC_API_KEY no Vercel
+
 ## Perfil Operação e ajustes no cadastro
 - Perfil **Operação** vê só os menus Cadastro de produtos Vendedor e Aprovação de produtos (mais Minha conta); demais telas redirecionam
 - Operação também aprova/reprova cadastros e vê todos na tela de Aprovação

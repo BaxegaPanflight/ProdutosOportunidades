@@ -2,6 +2,9 @@ import { PageHeader } from "@/components/ui";
 import { requireMember } from "@/lib/auth";
 import { VendorForm } from "../vendor-form";
 
+// a pesquisa na internet roda depois do envio do formulário, na mesma função
+export const maxDuration = 300;
+
 export const metadata = { title: "Novo produto · Cadastro de produtos Vendedor" };
 
 export default async function NovoProdutoVendedor() {

@@ -1,10 +1,12 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { after } from "next/server";
 import { redirect } from "next/navigation";
 import { requireMember } from "@/lib/auth";
 import { friendlyError, type ActionState } from "@/lib/errors";
 import { PRICE_FIELDS, parseDecimal } from "@/lib/vendor-requests";
+import { runWebSearch } from "@/lib/web-search";
 
 export type VendorFormState = {
   error?: string;
@@ -56,7 +58,7 @@ export async function createVendorRequest(_: VendorFormState, fd: FormData): Pro
   const { data: customerId, error: custErr } = await supabase.rpc("ensure_customer", { p_name: customer });
   if (custErr || !customerId) return fail(friendlyError(custErr));
 
-  const { error } = await supabase.from("vendor_product_requests").insert({
+  const { data: created, error } = await supabase.from("vendor_product_requests").insert({
     oem,
     quantity,
     customer_id: customerId,
@@ -69,8 +71,11 @@ export async function createVendorRequest(_: VendorFormState, fd: FormData): Pro
     ...(s(fd, "request_date") ? { request_date: s(fd, "request_date") } : {}),
     notes: s(fd, "notes"),
     ...prices,
-  });
-  if (error) return fail(friendlyError(error));
+  }).select("id, oem, description, brand, application").single();
+  if (error || !created) return fail(friendlyError(error));
+
+  // pesquisa na internet pelo OEM depois de responder (o vendedor não espera)
+  after(() => runWebSearch(supabase, created));
 
   revalidatePath("/vendedor");
   revalidatePath("/aprovacao-produtos");

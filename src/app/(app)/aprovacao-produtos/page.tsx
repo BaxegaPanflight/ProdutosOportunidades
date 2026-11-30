@@ -13,9 +13,13 @@ import {
   type VendorRequest,
   type VendorRequestStatus,
 } from "@/lib/vendor-requests";
+import { WEB_SEARCH_SELECT, type WebSearch } from "@/lib/web-search";
 import { reviewVendorRequest } from "./actions";
+import { WebResults } from "./web-results";
 
 export const metadata = { title: "Aprovação de produtos" };
+// "Pesquisar novamente" roda a pesquisa na internet depois de responder, na mesma função
+export const maxDuration = 300;
 
 const TABS: { key: VendorRequestStatus | "todos"; label: string }[] = [
   { key: "pendente", label: "Pendentes" },
@@ -54,6 +58,16 @@ export default async function AprovacaoProdutos({
     supabase.from("vendor_product_requests").select("status"),
   ]);
   const rows = data ?? [];
+  // pesquisas na internet dos cadastros listados (mais recente primeiro)
+  const { data: searches } = rows.length
+    ? await supabase
+        .from("vendor_request_web_searches")
+        .select(WEB_SEARCH_SELECT)
+        .in("request_id", rows.map((r) => r.id))
+        .order("created_at", { ascending: false })
+        .overrideTypes<WebSearch[], { merge: false }>()
+    : { data: [] as WebSearch[] };
+  const searchesOf = (id: string) => (searches ?? []).filter((x) => x.request_id === id);
   const count = (k: string) => (k === "todos" ? all?.length ?? 0 : all?.filter((r) => r.status === k).length ?? 0);
   const href = (k: string) => `/aprovacao-produtos?status=${k}${q ? `&q=${encodeURIComponent(q)}` : ""}`;
 
@@ -137,6 +151,8 @@ export default async function AprovacaoProdutos({
                   {r.notes}
                 </p>
               )}
+
+              <WebResults requestId={r.id} search={searchesOf(r.id)[0]} total={searchesOf(r.id).length} />
 
               <div className="mt-4 border-t border-line pt-4">
                 {r.status === "pendente" ? (

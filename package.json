@@ -13,6 +13,7 @@
     "db:test": "bash tests/db/run.sh tests/db/10_behavior.sql tests/db/30_vendor_requests.sql"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.14.0",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.118.0",
     "clsx": "^2.1.1",
@@ -20,7 +21,8 @@
     "lucide-react": "^1.57.0",
     "next": "15.5.28",
     "react": "19.1.0",
-    "react-dom": "19.1.0"
+    "react-dom": "19.1.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
