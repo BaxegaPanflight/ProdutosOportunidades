@@ -31,7 +31,7 @@ export default async function AprovacaoProdutos({
 }) {
   const { status: st, q = "" } = await searchParams;
   const { supabase, can } = await requireMember();
-  if (!can.strategic) redirect("/vendedor");
+  if (!can.approve) redirect("/vendedor");
   const status = TABS.some((t) => t.key === st) ? (st as VendorRequestStatus | "todos") : "pendente";
 
   let query = supabase

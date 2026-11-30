@@ -26,23 +26,55 @@ export function VendorForm({
 
   return (
     <form action={action} className="flex flex-col gap-4">
+      <Card title="Cadastro">
+        <div className="flex flex-col gap-4">
+          {/* já vêm preenchidos */}
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <Field label="Data">
+              <Input key={k("request_date")} name="request_date" type="date" defaultValue={v("request_date", today)} />
+            </Field>
+            <Field label="Vendedor">
+              <Input value={sellerName} readOnly disabled />
+            </Field>
+          </div>
+          {/* obrigatórios, juntos */}
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <F error={err("oem")}>
+              <Field label={label("OEM", true)}>
+                <Input key={k("oem")} name="oem" defaultValue={v("oem")} required autoFocus className="font-mono" />
+              </Field>
+            </F>
+            <F error={err("quantity")}>
+              <Field label={label("Quantidade", true)}>
+                <Input key={k("quantity")} name="quantity" defaultValue={v("quantity")} required inputMode="decimal" />
+              </Field>
+            </F>
+            <F error={err("customer")}>
+              <Field label={label("Cliente", true)} hint="Escolha da lista ou digite um novo">
+                <Input key={k("customer")} name="customer" defaultValue={v("customer")} required list="vendor-customers" />
+                <datalist id="vendor-customers">
+                  {customers.map((c) => (
+                    <option key={c} value={c} />
+                  ))}
+                </datalist>
+              </Field>
+            </F>
+            <F error={err("contact")}>
+              <Field label={label("Contato", true)}>
+                <Input key={k("contact")} name="contact" defaultValue={v("contact")} required />
+              </Field>
+            </F>
+          </div>
+        </div>
+      </Card>
+
       <Card title="Produto">
         <div className="grid gap-4 sm:grid-cols-3">
-          <F error={err("oem")}>
-            <Field label={label("OEM", true)}>
-              <Input key={k("oem")} name="oem" defaultValue={v("oem")} required autoFocus className="font-mono" />
-            </Field>
-          </F>
-          <F error={err("quantity")}>
-            <Field label={label("Quantidade", true)}>
-              <Input key={k("quantity")} name="quantity" defaultValue={v("quantity")} required inputMode="decimal" />
-            </Field>
-          </F>
-          <Field label="Marca">
-            <Input key={k("brand")} name="brand" defaultValue={v("brand")} />
-          </Field>
           <Field label="Descrição" className="sm:col-span-2">
             <Input key={k("description")} name="description" defaultValue={v("description")} />
+          </Field>
+          <Field label="Marca">
+            <Input key={k("brand")} name="brand" defaultValue={v("brand")} />
           </Field>
           <Field label="Segmento">
             <Select key={k("segment_id")} name="segment_id" defaultValue={v("segment_id")}>
@@ -57,34 +89,8 @@ export function VendorForm({
           <Field label="Produto Similar (PA)">
             <Input key={k("similar_product_pa")} name="similar_product_pa" defaultValue={v("similar_product_pa")} />
           </Field>
-          <Field label="Aplicação" className="sm:col-span-2">
+          <Field label="Aplicação">
             <Input key={k("application")} name="application" defaultValue={v("application")} />
-          </Field>
-        </div>
-      </Card>
-
-      <Card title="Cliente">
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <F error={err("customer")}>
-            <Field label={label("Cliente", true)} hint="Escolha da lista ou digite um novo">
-              <Input key={k("customer")} name="customer" defaultValue={v("customer")} required list="vendor-customers" />
-              <datalist id="vendor-customers">
-                {customers.map((c) => (
-                  <option key={c} value={c} />
-                ))}
-              </datalist>
-            </Field>
-          </F>
-          <F error={err("contact")}>
-            <Field label={label("Contato", true)}>
-              <Input key={k("contact")} name="contact" defaultValue={v("contact")} required />
-            </Field>
-          </F>
-          <Field label="Data">
-            <Input key={k("request_date")} name="request_date" type="date" defaultValue={v("request_date", today)} />
-          </Field>
-          <Field label="Vendedor">
-            <Input value={sellerName} readOnly disabled />
           </Field>
         </div>
       </Card>

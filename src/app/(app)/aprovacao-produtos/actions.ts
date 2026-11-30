@@ -5,10 +5,10 @@ import { requireMember } from "@/lib/auth";
 import { friendlyError, type ActionState } from "@/lib/errors";
 import { VENDOR_STATUS, type VendorRequestStatus } from "@/lib/vendor-requests";
 
-/** Aprova, reprova ou volta para pendente. O banco só aceita Diretoria/Supervisão. */
+/** Aprova, reprova ou volta para pendente (Diretoria, Supervisão ou Operação). */
 export async function reviewVendorRequest(_: ActionState, fd: FormData): Promise<ActionState> {
   const { supabase, can } = await requireMember();
-  if (!can.strategic) return { error: "Somente Diretoria ou Supervisão podem aprovar." };
+  if (!can.approve) return { error: "Você não tem permissão para aprovar." };
 
   const id = String(fd.get("id") ?? "");
   const status = String(fd.get("status") ?? "") as VendorRequestStatus;

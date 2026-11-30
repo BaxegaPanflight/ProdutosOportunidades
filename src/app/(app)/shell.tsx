@@ -83,7 +83,7 @@ export function Shell({
         >
           <Menu className="size-5" aria-hidden />
         </button>
-        <Link href="/produtos" className="w-32" aria-label="Início">
+        <Link href="/" className="w-32" aria-label="Início">
           <Logo />
         </Link>
       </header>
@@ -121,11 +121,11 @@ export function Shell({
         </button>
 
         <div className={clsx("flex items-start justify-between gap-2 pb-4 pt-5", collapsed ? "px-5 lg:justify-center lg:px-2" : "px-5")}>
-          <Link href="/produtos" className={clsx("block w-44", wide)} aria-label="Início">
+          <Link href="/" className={clsx("block w-44", wide)} aria-label="Início">
             <Logo />
           </Link>
           {collapsed && (
-            <Link href="/produtos" className="hidden w-12 lg:block" aria-label="Início" title="Panflight · Oportunidades">
+            <Link href="/" className="hidden w-12 lg:block" aria-label="Início" title="Panflight · Oportunidades">
               <LogoMark />
             </Link>
           )}

@@ -10,7 +10,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   const collapsed = (await cookies()).get(MENU_COOKIE)?.value === "1";
   return (
     <Shell
-      nav={{ canImport: can.import, canManageUsers: can.manageUsers, canManageLists: can.delete, canApprove: can.strategic }}
+      nav={{ canImport: can.import, canManageUsers: can.manageUsers, canManageLists: can.delete, canApprove: can.approve, fullAccess: can.fullAccess }}
       userName={profile.full_name ?? profile.email ?? ""}
       roleLabel={ROLE[profile.role]}
       initialCollapsed={collapsed}
