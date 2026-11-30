@@ -15,6 +15,7 @@ import {
 } from "@/lib/vendor-requests";
 import { WEB_SEARCH_SELECT, type WebSearch } from "@/lib/web-search";
 import { reviewVendorRequest } from "./actions";
+import { ReviewButtons } from "./review-buttons";
 import { WebResults } from "./web-results";
 
 export const metadata = { title: "Aprovação de produtos" };
@@ -160,16 +161,7 @@ export default async function AprovacaoProdutos({
                     <input type="hidden" name="id" value={r.id} />
                     <div className="flex flex-wrap items-center gap-2">
                       <Input name="review_notes" placeholder="Comentário da análise (opcional)" className="min-w-64 flex-1" />
-                      <button
-                        name="status"
-                        value="aprovado"
-                        className={clsx(btn("primary"), "bg-emerald-700 hover:bg-emerald-800")}
-                      >
-                        Aprovar
-                      </button>
-                      <button name="status" value="reprovado" className={clsx(btn("primary"), "bg-red-700 hover:bg-red-800")}>
-                        Reprovar
-                      </button>
+                      <ReviewButtons />
                     </div>
                   </ActionForm>
                 ) : (
@@ -185,7 +177,8 @@ export default async function AprovacaoProdutos({
                     </span>
                     <ActionForm action={reviewVendorRequest}>
                       <input type="hidden" name="id" value={r.id} />
-                      <button name="status" value="pendente" className={btn("ghost", "sm")}>
+                      <input type="hidden" name="status" value="pendente" />
+                      <button className={btn("ghost", "sm")}>
                         Voltar para pendente
                       </button>
                     </ActionForm>
